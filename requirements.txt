@@ -1,5 +1,5 @@
 # Zero-dependency stdlib core (tools/compiler.py, tools/planner.py, tools/renderers.py, tools/compliance.py).
 # Optional packages for Draft 2020-12 schema validation, CI YAML parsing, and FastMCP server hosting:
-jsonschema>=4.21.0
+jsonschema>=4.26.0
 pyyaml>=6.0.1
 mcp>=1.0.0
