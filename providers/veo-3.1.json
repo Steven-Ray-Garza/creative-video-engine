@@ -1,0 +1,70 @@
+{
+  "provider_id": "veo-3.1",
+  "display_name": "Google Veo 3.1",
+  "allowed_durations_s": [
+    4,
+    6,
+    8
+  ],
+  "conditional_rules": [
+    {
+      "id": "veo31_highres_requires_8s",
+      "when": {
+        "resolution_in": [
+          "1080p",
+          "4K"
+        ]
+      },
+      "enforce": {
+        "force_duration_s": 8
+      },
+      "reason": "Veo 3.1 1080p and 4K outputs require 8-second clip duration."
+    },
+    {
+      "id": "veo31_reference_images_requires_8s",
+      "when": {
+        "reference_images_count_gt": 0
+      },
+      "enforce": {
+        "force_duration_s": 8,
+        "max_reference_images": 3
+      },
+      "reason": "Veo 3.1 reference images (max 3) require 8-second clip duration."
+    },
+    {
+      "id": "veo31_video_extension_constraints",
+      "when": {
+        "use_video_extension": true
+      },
+      "enforce": {
+        "force_duration_s": 8,
+        "force_resolution": "720p",
+        "extension_step_s": 7,
+        "retention_days": 2
+      },
+      "reason": "Veo 3.1 video extension requires 720p base 8s clip, extends +7s per hop, with 2-day server retention."
+    }
+  ],
+  "aspect_ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "resolutions": [
+    "720p",
+    "1080p",
+    "4K"
+  ],
+  "native_audio": true,
+  "first_last_frame": true,
+  "reference_images_max": 3,
+  "video_extension": {
+    "supported": true,
+    "extension_step_s": 7,
+    "required_resolution": "720p",
+    "retention_days": 2
+  },
+  "supports_negative_prompt": false,
+  "status": "verified",
+  "source_url": "https://ai.google.dev/gemini-api/docs/video",
+  "last_verified": "2026-12-08"
+}

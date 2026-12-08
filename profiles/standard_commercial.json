@@ -1,0 +1,19 @@
+{
+  "profile_id": "standard_commercial",
+  "description": "General commercial disclosure & evidence baseline.",
+  "exit_code_on_violation": 4,
+  "blocked_templates": [],
+  "allowed_audio_intents": [
+    "none",
+    "music",
+    "sfx",
+    "human_vo_external",
+    "synthetic_vo"
+  ],
+  "require_min_real_footage_shots": 0,
+  "require_ai_disclosure": false,
+  "block_ai_before_after": false,
+  "block_unsubstantiated_compatibility_claims": false,
+  "block_fabricated_credentials": false,
+  "compatibility_keywords": []
+}

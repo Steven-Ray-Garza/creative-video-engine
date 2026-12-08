@@ -1,0 +1,31 @@
+{
+  "provider_id": "seedance-2.0",
+  "display_name": "Seedance 2.0",
+  "allowed_durations_s": {
+    "min_s": 4,
+    "max_s": 15
+  },
+  "conditional_rules": [],
+  "aspect_ratios": [
+    "21:9",
+    "16:9",
+    "4:3",
+    "1:1",
+    "3:4",
+    "9:16"
+  ],
+  "resolutions": [
+    "480p",
+    "720p",
+    "1080p",
+    "4K"
+  ],
+  "native_audio": true,
+  "first_last_frame": "unverified",
+  "reference_images_max": 9,
+  "video_extension": "unverified",
+  "supports_negative_prompt": "unverified",
+  "status": "aggregator_verified",
+  "source_url": "https://kie.ai/market",
+  "last_verified": "2026-12-08"
+}

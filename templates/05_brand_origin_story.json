@@ -1,0 +1,111 @@
+{
+  "schema_version": "2.0",
+  "template_id": "05_brand_origin_story",
+  "prompt_type": "brand_origin_story",
+  "master_brand_id": "MASTER_BRAND_TEMPLATE_V1",
+  "title": "Brand Origin Story Montage — {{COMPANY_NAME}}",
+  "objective": "Build emotional connection through a hero's journey brand origin montage.",
+  "target_audience": "prospects, partners, and future hires",
+  "emotional_arc": {
+    "starting_emotion": "determination through adversity",
+    "middle_emotion": "hope and breakthrough",
+    "ending_emotion": "triumph and purpose"
+  },
+  "export_specs": {
+    "aspect_ratio": "16:9",
+    "resolution": "4K",
+    "format": "mp4"
+  },
+  "disclosure": {
+    "ai_generated_disclosure": true,
+    "disclosure_text": "Brand story montage includes AI-generated cinematic sequences."
+  },
+  "shots": [
+    {
+      "shot_id": "shot_01_struggle_and_eureka",
+      "intent": "Scenes 1-2: Late-night struggle transitioning into golden-hour breakthrough",
+      "duration_s": 6,
+      "source_type": "ai_generated",
+      "cinematography": {
+        "shot_type": "close-up on sketching hands widening to medium face shot then eyes widening",
+        "camera_movement": "slow documentary push-in shifting into energetic handheld lift",
+        "lighting": "single late-night desk lamp transitioning to warm golden hour light through window",
+        "lens": "35mm naturalistic cinema prime"
+      },
+      "subject": "Determined founder ({{FOUNDER_DESCRIPTION}})",
+      "action": "working intensely on problem sketches before eyes light up with sudden breakthrough realization",
+      "context": "Humble {{LOCATION}} ({{WORKSPACE_TYPE}}) surrounded by {{VISUAL_ELEMENTS}}",
+      "style_ambiance": "intimate, raw, slightly desaturated opening warming into hopeful clarity",
+      "audio_intent": "music",
+      "audio_cues": "solo piano opening swelling as strings join at breakthrough",
+      "vo_line": "Every great brand starts with a stubborn problem worth solving.",
+      "overlays": [
+        {
+          "text": "{{YEAR_FOUNDED}} — Every great brand starts with a problem",
+          "start_s": 0.5,
+          "end_s": 4.0,
+          "style": "minimal inspirational typography",
+          "position": "lower-left"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "shot_id": "shot_02_momentum_and_impact",
+      "intent": "Scenes 3-4: Rapid prototype momentum expanding into thriving team and customer impact",
+      "duration_s": 6,
+      "source_type": "real_footage",
+      "cinematography": {
+        "shot_type": "dynamic cuts from prototype assembly to bright modern office wide",
+        "camera_movement": "energetic dollies and smooth tracking pans",
+        "lighting": "bright natural optimistic daylight",
+        "lens": "50mm crisp commercial prime"
+      },
+      "subject": "Diverse team and real customers using the product",
+      "action": "assembling prototypes, collaborating at whiteboards, reviewing real progress metrics with genuine smiles",
+      "context": "Modern bright workspace transitioning from early workshop to thriving office",
+      "style_ambiance": "vibrant, polished, purposeful brand documentary",
+      "audio_intent": "music",
+      "audio_cues": "building orchestral-modern rhythm driving forward",
+      "vo_line": "One prototype became a team, and a team became measurable impact.",
+      "overlays": [],
+      "claims": []
+    },
+    {
+      "shot_id": "shot_03_vision_forward",
+      "intent": "Scene 5: Founder gazing toward future horizon with brand signature",
+      "duration_s": 4,
+      "source_type": "ai_generated",
+      "cinematography": {
+        "shot_type": "profile medium shot pulling back to reveal expansive skyline vista",
+        "camera_movement": "elegant crane dolly pullback",
+        "lighting": "warm sunrise golden hour backlighting",
+        "lens": "50mm anamorphic cinema lens"
+      },
+      "subject": "Founder ({{FOUNDER_DESCRIPTION}}) with a quiet confident smile",
+      "action": "looking forward over city skyline at sunrise",
+      "context": "High glass overlook facing warm dawn horizon",
+      "style_ambiance": "aspirational, cinematic, triumphant continuation",
+      "audio_intent": "music",
+      "audio_cues": "triumphant orchestral crescendo resolving cleanly",
+      "vo_line": "{{COMPANY_NAME}} — {{BRAND_TAGLINE}}.",
+      "overlays": [
+        {
+          "text": "{{COMPANY_NAME}}",
+          "start_s": 1.0,
+          "end_s": 4.0,
+          "style": "confident brand signature",
+          "position": "center"
+        },
+        {
+          "text": "{{BRAND_TAGLINE}}",
+          "start_s": 2.0,
+          "end_s": 4.0,
+          "style": "elegant understated subtitle",
+          "position": "lower-center"
+        }
+      ],
+      "claims": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": "2.0",
+  "skill_count": 5,
+  "skills": [
+    {
+      "name": "brand-architect",
+      "description": "Build, audit, and lock a reusable MASTER_BRAND_TEMPLATE_V1 JSON brand config with strict Draft 2020-12 hex color, lighting, camera, audio, and forbidden-element rules across all video models.",
+      "path": "skills/brand-architect/SKILL.md"
+    },
+    {
+      "name": "compliance-auditor",
+      "description": "Audit canonical video briefs against data-driven commerce compliance profiles such as TikTok Shop to block synthetic voice, fabricated testimonials, missing real footage, and unsubstantiated AI claims.",
+      "path": "skills/compliance-auditor/SKILL.md"
+    },
+    {
+      "name": "hook-generator",
+      "description": "Rapidly compile scroll-stopping short-form video hooks (Templates 01 and 03) into five-part provider-native prompts with positive exclusion phrasing and strict aspect-ratio locks.",
+      "path": "skills/hook-generator/SKILL.md"
+    },
+    {
+      "name": "review-miner",
+      "description": "Synthesize 1-3 star and 4-5 star customer reviews into structured pain points, defect and return risks, 5 original hooks written in fresh wording, buyer objections, and claims to avoid with zero verbatim copying.",
+      "path": "skills/review-miner/SKILL.md"
+    },
+    {
+      "name": "shot-planner",
+      "description": "Decompose multi-scene creative briefs into provider-compliant clip plans that enforce per-model duration rules, conditional constraints, rebased per-clip overlays, and isolated shot-level voice-over lines.",
+      "path": "skills/shot-planner/SKILL.md"
+    }
+  ]
+}

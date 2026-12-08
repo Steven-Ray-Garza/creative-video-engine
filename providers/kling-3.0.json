@@ -1,0 +1,26 @@
+{
+  "provider_id": "kling-3.0",
+  "display_name": "Kling 3.0",
+  "allowed_durations_s": {
+    "min_s": 3,
+    "max_s": 15
+  },
+  "conditional_rules": [],
+  "aspect_ratios": [
+    "16:9",
+    "9:16",
+    "1:1"
+  ],
+  "resolutions": [
+    "720p",
+    "1080p"
+  ],
+  "native_audio": true,
+  "first_last_frame": true,
+  "reference_images_max": "unverified",
+  "video_extension": "unverified",
+  "supports_negative_prompt": true,
+  "status": "aggregator_verified",
+  "source_url": "https://kie.ai/market",
+  "last_verified": "2026-12-08"
+}

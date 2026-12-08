@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "creative-video-engine": {
+      "command": "python",
+      "args": [
+        "tools/mcp_server.py"
+      ],
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    }
+  }
+}

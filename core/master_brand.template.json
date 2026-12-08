@@ -1,0 +1,56 @@
+{
+  "template_id": "MASTER_BRAND_TEMPLATE_V1",
+  "template_type": "brand_foundation",
+  "brand_identity": {
+    "brand_name": "{{YOUR_BRAND_NAME}}",
+    "color_palette": {
+      "primary": "#{{HEX_COLOR_1}}",
+      "secondary": "#{{HEX_COLOR_2}}",
+      "accent": "#{{HEX_COLOR_3}}",
+      "neutral": "#{{HEX_COLOR_4}}"
+    },
+    "mood_signature": "{{BRAND_MOOD}}",
+    "brand_personality": [
+      "{{TRAIT_1}}",
+      "{{TRAIT_2}}",
+      "{{TRAIT_3}}"
+    ],
+    "voice_characteristics": "{{VOICE_DESCRIPTION}}",
+    "forbidden_elements": [
+      "{{AVOID_1}}",
+      "{{AVOID_2}}"
+    ]
+  },
+  "visual_signature": {
+    "lighting_signature": {
+      "type": "{{LIGHTING_TYPE}}",
+      "color_temperature": "{{WARM/COOL/NEUTRAL}}",
+      "style": "{{LIGHTING_STYLE}}"
+    },
+    "composition_rules": {
+      "framing": "{{FRAMING_STYLE}}",
+      "negative_space": "{{HIGH/MEDIUM/LOW}}",
+      "subject_placement": "{{PLACEMENT_RULE}}"
+    },
+    "pacing": "{{PACING_STYLE}}",
+    "transition_style": "{{TRANSITION_TYPE}}"
+  },
+  "audio_signature": {
+    "music_genre": "{{MUSIC_STYLE}}",
+    "tempo": "{{BPM_RANGE}}",
+    "sound_design": "{{SOUND_CHARACTERISTICS}}",
+    "voice_over_style": "{{VO_STYLE}}"
+  },
+  "camera_signature": {
+    "preferred_movements": [
+      "{{MOVEMENT_1}}",
+      "{{MOVEMENT_2}}"
+    ],
+    "shot_types": [
+      "{{SHOT_TYPE_1}}",
+      "{{SHOT_TYPE_2}}"
+    ],
+    "camera_style": "{{CAMERA_APPROACH}}",
+    "lens_characteristics": "{{LENS_STYLE}}"
+  }
+}

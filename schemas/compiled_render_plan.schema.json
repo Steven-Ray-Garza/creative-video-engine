@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://creative-video-engine.local/schemas/compiled_render_plan.schema.json",
+  "title": "Compiled Provider-Specific Video Render Plan",
+  "type": "object",
+  "required": [
+    "compiler_version",
+    "provider_id",
+    "provider_status",
+    "master_brand_id",
+    "template_id",
+    "prompt_type",
+    "compliance_profile",
+    "compliance_passed",
+    "export_specs",
+    "total_duration_s",
+    "clip_count",
+    "disclosure",
+    "clips"
+  ],
+  "properties": {
+    "compiler_version": {
+      "$ref": "#/$defs/resolvedString"
+    },
+    "provider_id": {
+      "$ref": "#/$defs/resolvedString"
+    },
+    "provider_status": {
+      "enum": [
+        "verified",
+        "aggregator_verified",
+        "unverified"
+      ]
+    },
+    "master_brand_id": {
+      "$ref": "#/$defs/resolvedString"
+    },
+    "template_id": {
+      "$ref": "#/$defs/resolvedString"
+    },
+    "prompt_type": {
+      "$ref": "#/$defs/resolvedString"
+    },
+    "compliance_profile": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "compliance_passed": {
+      "type": "boolean"
+    },
+    "export_specs": {
+      "type": "object",
+      "required": [
+        "aspect_ratio",
+        "resolution",
+        "format"
+      ],
+      "properties": {
+        "aspect_ratio": {
+          "$ref": "#/$defs/resolvedString"
+        },
+        "resolution": {
+          "$ref": "#/$defs/resolvedString"
+        },
+        "format": {
+          "const": "mp4"
+        },
+        "reference_images_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "use_video_extension": {
+          "type": "boolean"
+        },
+        "first_last_frame": {
+          "type": "boolean"
+        },
+        "applied_conditional_rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "total_duration_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "clip_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "disclosure": {
+      "type": "object",
+      "required": [
+        "ai_generated_disclosure",
+        "disclosure_text"
+      ],
+      "properties": {
+        "ai_generated_disclosure": {
+          "type": "boolean"
+        },
+        "disclosure_text": {
+          "$ref": "#/$defs/optionalResolvedString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "clips": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "clip_id",
+          "clip_index",
+          "total_clips",
+          "source_shot_id",
+          "source_type",
+          "intent",
+          "duration_s",
+          "timeline_start_s",
+          "timeline_end_s",
+          "audio_intent",
+          "vo_line",
+          "overlays",
+          "continuity_bridge",
+          "rendered_prompt",
+          "api_parameters"
+        ],
+        "properties": {
+          "clip_id": {
+            "$ref": "#/$defs/resolvedString"
+          },
+          "clip_index": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "total_clips": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source_shot_id": {
+            "$ref": "#/$defs/resolvedString"
+          },
+          "sub_clip_index": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sub_clip_total": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source_type": {
+            "enum": [
+              "ai_generated",
+              "real_footage"
+            ]
+          },
+          "intent": {
+            "$ref": "#/$defs/resolvedString"
+          },
+          "duration_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "duration_adjustment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timeline_start_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "timeline_end_s": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "audio_intent": {
+            "enum": [
+              "none",
+              "music",
+              "sfx",
+              "human_vo_external",
+              "synthetic_vo"
+            ]
+          },
+          "vo_line": {
+            "$ref": "#/$defs/optionalResolvedString"
+          },
+          "overlays": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "text",
+                "start_s",
+                "end_s"
+              ],
+              "properties": {
+                "text": {
+                  "$ref": "#/$defs/resolvedString"
+                },
+                "start_s": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "end_s": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "style": {
+                  "$ref": "#/$defs/optionalResolvedString"
+                },
+                "position": {
+                  "$ref": "#/$defs/optionalResolvedString"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "continuity_bridge": {
+            "type": "object",
+            "required": [
+              "previous_clip_id",
+              "next_clip_id",
+              "handoff_strategy",
+              "lighting_lock",
+              "color_palette_lock"
+            ],
+            "properties": {
+              "previous_clip_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "next_clip_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "handoff_strategy": {
+                "$ref": "#/$defs/resolvedString"
+              },
+              "lighting_lock": {
+                "type": "object"
+              },
+              "color_palette_lock": {
+                "type": "object"
+              }
+            },
+            "additionalProperties": false
+          },
+          "rendered_prompt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "prompt_parts": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "cinematography": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "action": {
+                "type": "string"
+              },
+              "context": {
+                "type": "string"
+              },
+              "style_ambiance": {
+                "type": "string"
+              },
+              "audio": {
+                "type": "string"
+              },
+              "exclusion_guidance": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "api_parameters": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "resolvedString": {
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "pattern": "\\{\\{.*\\}\\}"
+      }
+    },
+    "optionalResolvedString": {
+      "type": "string",
+      "not": {
+        "pattern": "\\{\\{.*\\}\\}"
+      }
+    }
+  }
+}

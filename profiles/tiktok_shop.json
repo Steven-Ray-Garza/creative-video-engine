@@ -1,0 +1,30 @@
+{
+  "profile_id": "tiktok_shop",
+  "description": "Strict TikTok Shop affiliate & commerce compliance guardrails.",
+  "exit_code_on_violation": 4,
+  "blocked_templates": [
+    "02_customer_testimonial",
+    "customer_testimonial"
+  ],
+  "allowed_audio_intents": [
+    "none",
+    "music",
+    "sfx",
+    "human_vo_external"
+  ],
+  "require_min_real_footage_shots": 1,
+  "require_ai_disclosure": true,
+  "block_ai_before_after": true,
+  "block_unsubstantiated_compatibility_claims": true,
+  "block_fabricated_credentials": true,
+  "compatibility_keywords": [
+    "compatible with",
+    "works on every",
+    "fits all",
+    "guaranteed fit",
+    "fda approved",
+    "clinically proven",
+    "cures",
+    "100% safe for all"
+  ]
+}

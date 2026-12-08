@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://creative-video-engine.local/schemas/master_brand.schema.json",
+  "title": "Master Brand Foundation Config",
+  "type": "object",
+  "required": [
+    "template_id",
+    "template_type",
+    "brand_identity",
+    "visual_signature",
+    "audio_signature",
+    "camera_signature"
+  ],
+  "properties": {
+    "template_id": {
+      "type": "string",
+      "pattern": "^MASTER_BRAND_TEMPLATE_V[0-9]+(\\.[0-9]+)?$"
+    },
+    "template_type": {
+      "const": "brand_foundation"
+    },
+    "brand_identity": {
+      "type": "object",
+      "required": [
+        "brand_name",
+        "color_palette",
+        "mood_signature",
+        "brand_personality",
+        "voice_characteristics",
+        "forbidden_elements"
+      ],
+      "properties": {
+        "brand_name": {
+          "$ref": "#/$defs/resolvedString"
+        },
+        "color_palette": {
+          "type": "object",
+          "required": [
+            "primary",
+            "secondary",
+            "accent",
+            "neutral"
+          ],
+          "properties": {
+            "primary": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "secondary": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "accent": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            "neutral": {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "mood_signature": {
+          "$ref": "#/$defs/resolvedString"
+        },
+        "brand_personality": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/resolvedString"
+          }
+        },
+        "voice_characteristics": {
+          "$ref": "#/$defs/resolvedString"
+        },
+        "forbidden_elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resolvedString"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "visual_signature": {
+      "type": "object",
+      "required": [
+        "lighting_signature",
+        "composition_rules",
+        "pacing",
+        "transition_style"
+      ],
+      "properties": {
+        "lighting_signature": {
+          "type": "object",
+          "required": [
+            "type",
+            "color_temperature",
+            "style"
+          ],
+          "properties": {
+            "type": {
+              "$ref": "#/$defs/resolvedString"
+            },
+            "color_temperature": {
+              "enum": [
+                "WARM",
+                "COOL",
+                "NEUTRAL"
+              ]
+            },
+            "style": {
+              "$ref": "#/$defs/resolvedString"
+            }
+          },
+          "additionalProperties": false
+        },
+        "composition_rules": {
+          "type": "object",
+          "required": [
+            "framing",
+            "negative_space",
+            "subject_placement"
+          ],
+          "properties": {
+            "framing": {
+              "$ref": "#/$defs/resolvedString"
+            },
+            "negative_space": {
+              "enum": [
+                "HIGH",
+                "MEDIUM",
+                "LOW"
+              ]
+            },
+            "subject_placement": {
+              "$ref": "#/$defs/resolvedString"
+            }
+          },
+          "additionalProperties": false
+        },
+        "pacing": {
+          "$ref": "#/$defs/resolvedString"
+        },
+        "transition_style": {
+          "$ref": "#/$defs/resolvedString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "audio_signature": {
+      "type": "object",
+      "required": [
+        "music_genre",
+        "tempo",
+        "sound_design",
+        "voice_over_style"
+      ],
+      "properties": {
+        "music_genre": {
+          "$ref": "#/$defs/resolvedString"
+        },
+        "tempo": {
+          "$ref": "#/$defs/resolvedString"
+        },
+        "sound_design": {
+          "$ref": "#/$defs/resolvedString"
+        },
+        "voice_over_style": {
+          "$ref": "#/$defs/resolvedString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "camera_signature": {
+      "type": "object",
+      "required": [
+        "preferred_movements",
+        "shot_types",
+        "camera_style",
+        "lens_characteristics"
+      ],
+      "properties": {
+        "preferred_movements": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/resolvedString"
+          }
+        },
+        "shot_types": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/resolvedString"
+          }
+        },
+        "camera_style": {
+          "$ref": "#/$defs/resolvedString"
+        },
+        "lens_characteristics": {
+          "$ref": "#/$defs/resolvedString"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "resolvedString": {
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "pattern": "\\{\\{.*\\}\\}"
+      }
+    }
+  }
+}

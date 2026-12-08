@@ -1,0 +1,37 @@
+{
+  "provider_id": "gemini-omni",
+  "display_name": "Gemini Omni (Manual Handoff / Optional Kie Routing)",
+  "allowed_durations_s": {
+    "min_s": 4,
+    "max_s": 10
+  },
+  "conditional_rules": [
+    {
+      "id": "gemini_omni_unverified_direct",
+      "when": {
+        "always": true
+      },
+      "enforce": {
+        "recommended_adapter": "manual_handoff_or_kie"
+      },
+      "reason": "Direct Gemini Omni video API parameters are unverified; export via manual_handoff.py or optional kie_adapter.py."
+    }
+  ],
+  "aspect_ratios": [
+    "16:9",
+    "9:16"
+  ],
+  "resolutions": [
+    "720p",
+    "1080p",
+    "4K"
+  ],
+  "native_audio": "unverified",
+  "first_last_frame": "unverified",
+  "reference_images_max": "unverified",
+  "video_extension": "unverified",
+  "supports_negative_prompt": "unverified",
+  "status": "unverified",
+  "source_url": "unverified",
+  "last_verified": "2026-12-08"
+}

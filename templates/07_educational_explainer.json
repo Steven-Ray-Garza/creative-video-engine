@@ -1,0 +1,220 @@
+{
+  "schema_version": "2.0",
+  "template_id": "07_educational_explainer",
+  "prompt_type": "educational_explainer",
+  "master_brand_id": "MASTER_BRAND_TEMPLATE_V1",
+  "title": "Educational Explainer — {{TOPIC}}",
+  "objective": "Build authority through a structured hook -> context -> 3-point explanation -> application -> recap explainer.",
+  "target_audience": "{{COMPLEXITY_LEVEL}} learners",
+  "emotional_arc": {
+    "starting_emotion": "curiosity and intrigue",
+    "middle_emotion": "clarity and understanding",
+    "ending_emotion": "empowered to take action"
+  },
+  "export_specs": {
+    "aspect_ratio": "16:9",
+    "resolution": "1080p",
+    "format": "mp4"
+  },
+  "disclosure": {
+    "ai_generated_disclosure": true,
+    "disclosure_text": "Educational explainer uses AI-generated visual metaphors alongside real walkthrough footage."
+  },
+  "shots": [
+    {
+      "shot_id": "sec_01_hook",
+      "intent": "Section 1: Surprising insight hook on {{TOPIC}}",
+      "duration_s": 8,
+      "source_type": "ai_generated",
+      "cinematography": {
+        "shot_type": "dynamic medium shot cutting to bold visual metaphor",
+        "camera_movement": "purposeful smooth push-in",
+        "lighting": "clean crisp studio educational lighting",
+        "lens": "35mm sharp prime"
+      },
+      "subject": "{{PRESENTER_FORMAT}} visual opening illustrating {{TOPIC}}",
+      "action": "presenting {{ATTENTION_GRABBING_VISUAL}} to frame {{LEARNING_OBJECTIVE}}",
+      "context": "Modern clean educational studio accented with {{BRAND_COLORS}}",
+      "style_ambiance": "authoritative, crisp, modern thought-leadership",
+      "audio_intent": "human_vo_external",
+      "audio_cues": "subtle intelligent underscore under external narration",
+      "vo_line": "{{PROVOCATIVE_QUESTION_OR_STAT}}",
+      "overlays": [
+        {
+          "text": "{{PROVOCATIVE_QUESTION_OR_STAT}}",
+          "start_s": 0.5,
+          "end_s": 7.5,
+          "style": "bold high-contrast headline",
+          "position": "upper-center"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "shot_id": "sec_02_context",
+      "intent": "Section 2: Context setup via {{TEACHING_APPROACH}}",
+      "duration_s": 8,
+      "source_type": "ai_generated",
+      "cinematography": {
+        "shot_type": "clean split-screen visual aid and scenario frame",
+        "camera_movement": "steady minimal lateral glide",
+        "lighting": "bright balanced daylight",
+        "lens": "50mm editorial prime"
+      },
+      "subject": "Relatable scenario depicting {{RELATABLE_SCENARIO}}",
+      "action": "contrasting common mistakes with clean {{DIAGRAM}}, {{CHART}}, and {{ANIMATION}} visuals",
+      "context": "Clean modern infographic stage using {{BRAND_COLORS}}",
+      "style_ambiance": "clear, engaging, zero-clutter instructional aesthetic",
+      "audio_intent": "human_vo_external",
+      "audio_cues": "light steady underscore",
+      "vo_line": "Most teams hit friction here because the default approach hides the root bottleneck.",
+      "overlays": [],
+      "claims": []
+    },
+    {
+      "shot_id": "sec_03_point_1",
+      "intent": "Section 3 Point 1: {{POINT_1_TITLE}}",
+      "duration_s": 12,
+      "source_type": "ai_generated",
+      "cinematography": {
+        "shot_type": "full-screen animated infographic framing",
+        "camera_movement": "deliberate gentle zoom across diagram",
+        "lighting": "clean even studio illumination",
+        "lens": "flat crisp graphic framing"
+      },
+      "subject": "Visual explainer for {{POINT_1_TITLE}}: {{POINT_1_VISUAL}}",
+      "action": "animating step-by-step relationships clearly at comprehension pace",
+      "context": "Color-coded instructional canvas styled in {{BRAND_COLORS}}",
+      "style_ambiance": "authoritative, clear, modern motion graphics",
+      "audio_intent": "human_vo_external",
+      "audio_cues": "soft marimba/synth transition cue",
+      "vo_line": "First, focus on {{POINT_1_TITLE}} so your foundation stays predictable.",
+      "overlays": [
+        {
+          "text": "1. {{POINT_1_TITLE}}",
+          "start_s": 0.5,
+          "end_s": 11.5,
+          "style": "clean chapter header",
+          "position": "upper-left"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "shot_id": "sec_04_point_2",
+      "intent": "Section 3 Point 2: {{POINT_2_TITLE}}",
+      "duration_s": 12,
+      "source_type": "ai_generated",
+      "cinematography": {
+        "shot_type": "full-screen diagram transitioning to concrete example",
+        "camera_movement": "smooth pan to highlighted callout",
+        "lighting": "clean even studio illumination",
+        "lens": "flat crisp graphic framing"
+      },
+      "subject": "Visual explainer for {{POINT_2_TITLE}}: {{POINT_2_VISUAL}}",
+      "action": "building second pillar with clear visual contrast",
+      "context": "Color-coded instructional canvas styled in {{BRAND_COLORS}}",
+      "style_ambiance": "authoritative, structured, easy to follow",
+      "audio_intent": "human_vo_external",
+      "audio_cues": "clean understated beat",
+      "vo_line": "Second, apply {{POINT_2_TITLE}} to remove avoidable handoff errors.",
+      "overlays": [
+        {
+          "text": "2. {{POINT_2_TITLE}}",
+          "start_s": 0.5,
+          "end_s": 11.5,
+          "style": "clean chapter header",
+          "position": "upper-left"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "shot_id": "sec_05_point_3",
+      "intent": "Section 3 Point 3: {{POINT_3_TITLE}}",
+      "duration_s": 8,
+      "source_type": "ai_generated",
+      "cinematography": {
+        "shot_type": "clean infographic synthesis view",
+        "camera_movement": "steady hold with smooth animated reveal",
+        "lighting": "clean even studio illumination",
+        "lens": "flat crisp graphic framing"
+      },
+      "subject": "Visual explainer for {{POINT_3_TITLE}}: {{POINT_3_VISUAL}}",
+      "action": "connecting all three framework points into a single repeatable system",
+      "context": "Color-coded instructional canvas styled in {{BRAND_COLORS}}",
+      "style_ambiance": "clear, cohesive, executive-ready educational polish",
+      "audio_intent": "human_vo_external",
+      "audio_cues": "subtle rising chord",
+      "vo_line": "Third, lock in {{POINT_3_TITLE}} so the process scales cleanly.",
+      "overlays": [
+        {
+          "text": "3. {{POINT_3_TITLE}}",
+          "start_s": 0.5,
+          "end_s": 7.5,
+          "style": "clean chapter header",
+          "position": "upper-left"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "shot_id": "sec_06_application",
+      "intent": "Section 4: Practical real-world walkthrough ({{DEMO_TYPE}})",
+      "duration_s": 10,
+      "source_type": "real_footage",
+      "cinematography": {
+        "shot_type": "crisp screen walkthrough and over-the-shoulder demo",
+        "camera_movement": "steady locked framing with focused zoom callouts",
+        "lighting": "natural clean desk illumination",
+        "lens": "50mm sharp detail lens"
+      },
+      "subject": "Real operator demonstrating {{DEMO_TYPE}}",
+      "action": "walking through {{STEP_1}}, {{STEP_2}}, and {{STEP_3}} step by step",
+      "context": "Real working environment demonstrating actionable implementation",
+      "style_ambiance": "practical, empowering, high-clarity walkthrough",
+      "audio_intent": "human_vo_external",
+      "audio_cues": "subtle UI clicks under voice-over",
+      "vo_line": "Here is how to apply this today: {{STEP_1}}, {{STEP_2}}, and {{STEP_3}}.",
+      "overlays": [
+        {
+          "text": "Apply Today: {{STEP_1}} -> {{STEP_2}} -> {{STEP_3}}",
+          "start_s": 0.5,
+          "end_s": 9.5,
+          "style": "instructional clear footer",
+          "position": "lower-center"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "shot_id": "sec_07_recap_cta",
+      "intent": "Section 5: Recap and singular CTA",
+      "duration_s": 6,
+      "source_type": "ai_generated",
+      "cinematography": {
+        "shot_type": "clean summary slide framing",
+        "camera_movement": "subtle settle",
+        "lighting": "even bright studio",
+        "lens": "clean motion-design frame"
+      },
+      "subject": "3-point visual recap card with clean icons",
+      "action": "highlighting key takeaway and displaying next action step",
+      "context": "Branded recap canvas styled in {{BRAND_COLORS}}",
+      "style_ambiance": "confident, memorable, actionable close",
+      "audio_intent": "human_vo_external",
+      "audio_cues": "clean concluding cadence",
+      "vo_line": "Remember: {{KEY_TAKEAWAY}}. {{ACTION_STEP}}.",
+      "overlays": [
+        {
+          "text": "Remember: {{KEY_TAKEAWAY}} | {{ACTION_STEP}}",
+          "start_s": 0.5,
+          "end_s": 5.5,
+          "style": "clean memorable summary CTA",
+          "position": "center"
+        }
+      ],
+      "claims": []
+    }
+  ]
+}

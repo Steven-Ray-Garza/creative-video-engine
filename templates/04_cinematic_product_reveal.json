@@ -1,0 +1,82 @@
+{
+  "schema_version": "2.0",
+  "template_id": "04_cinematic_product_reveal",
+  "prompt_type": "cinematic_product_reveal",
+  "master_brand_id": "MASTER_BRAND_TEMPLATE_V1",
+  "title": "Cinematic Product Reveal — {{PRODUCT_NAME}}",
+  "objective": "Elevate perceived value through premium multi-stage reveal cinematography.",
+  "target_audience": "high-intent buyers and launch audiences",
+  "emotional_arc": {
+    "starting_emotion": "anticipation and curiosity",
+    "middle_emotion": "awe and fascination",
+    "ending_emotion": "aspiration driven by {{PSYCHOLOGICAL_TRIGGER}}"
+  },
+  "export_specs": {
+    "aspect_ratio": "16:9",
+    "resolution": "4K",
+    "format": "mp4"
+  },
+  "disclosure": {
+    "ai_generated_disclosure": true,
+    "disclosure_text": "Stylized AI product visualization."
+  },
+  "shots": [
+    {
+      "shot_id": "shot_01_anticipation_formation",
+      "intent": "Stage 1-2 anticipation and materialization of {{PRODUCT_NAME}}",
+      "duration_s": 6,
+      "source_type": "ai_generated",
+      "cinematography": {
+        "shot_type": "wide establishing pushing into macro detail close-ups",
+        "camera_movement": "slow deliberate 1 rpm orbital arc with subtle vertical rise",
+        "lighting": "dramatic key light from {{POSITION}} in {{COLOR}} with {{BRAND_ACCENT_COLOR}} rim light and volumetric god rays",
+        "lens": "cinema anamorphic prime, shallow depth of field"
+      },
+      "subject": "{{PRODUCT_REPRESENTATION_TYPE}} of {{PRODUCT_OR_SERVICE_METAPHOR}} crafted from {{MATERIALS}}: {{DETAILED_DESCRIPTION}}",
+      "action": "abstract particles gathering and coalescing via {{REVEAL_EFFECT_TYPE}} to reveal {{FEATURE_1}} and {{FEATURE_2}}",
+      "context": "Exclusive {{ENVIRONMENT}} with {{SUBTLE_FOG}}, {{FLOATING_PARTICLES}}, and {{LIGHT_RAYS}}",
+      "style_ambiance": "photorealistic luxury commercial with subtle magical realism",
+      "audio_intent": "music",
+      "audio_cues": "deep bass hum building with orchestral strings, metallic clicks, particle whoosh",
+      "vo_line": "",
+      "overlays": [],
+      "claims": []
+    },
+    {
+      "shot_id": "shot_02_hero_reveal",
+      "intent": "Stage 3 complete hero product reveal with product name and tagline",
+      "duration_s": 6,
+      "source_type": "ai_generated",
+      "cinematography": {
+        "shot_type": "hero low-angle three-quarter reveal",
+        "camera_movement": "slow luxury orbital settle into locked hero frame",
+        "lighting": "sophisticated rim definition in {{BRAND_ACCENT_COLOR}} and crisp specular key",
+        "lens": "85mm cinema prime"
+      },
+      "subject": "Completed {{PRODUCT_NAME}} showcasing {{FEATURE_3}} in full detail",
+      "action": "settling crisply into final hero posture as volumetric rays sweep across {{MATERIALS}}",
+      "context": "Minimalist premium {{ENVIRONMENT}} with clean negative space for typography",
+      "style_ambiance": "HDR luxury flagship product launch aesthetic",
+      "audio_intent": "music",
+      "audio_cues": "orchestral swell and satisfying premium low-end settle",
+      "vo_line": "",
+      "overlays": [
+        {
+          "text": "{{PRODUCT_NAME}}",
+          "start_s": 2.0,
+          "end_s": 6.0,
+          "style": "elegant minimal fade and scale",
+          "position": "lower-center"
+        },
+        {
+          "text": "{{BRAND_TAGLINE}}",
+          "start_s": 3.0,
+          "end_s": 6.0,
+          "style": "refined understated subtitle",
+          "position": "bottom-center"
+        }
+      ],
+      "claims": []
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.0",
+  "template_id": "02_customer_testimonial",
+  "prompt_type": "customer_testimonial",
+  "master_brand_id": "MASTER_BRAND_TEMPLATE_V1",
+  "title": "Customer Testimonial Re-enactment — {{CUSTOMER_NAME}}",
+  "objective": "Storyboard or disclosed re-enactment of a customer success narrative (not permitted on TikTok Shop).",
+  "target_audience": "{{TARGET_AUDIENCE_DEMOGRAPHIC}}",
+  "emotional_arc": {
+    "starting_emotion": "reflective on past struggle",
+    "middle_emotion": "relief and gratitude",
+    "ending_emotion": "confident and empowered"
+  },
+  "export_specs": {
+    "aspect_ratio": "{{ASPECT_RATIO}}",
+    "resolution": "1080p",
+    "format": "mp4"
+  },
+  "disclosure": {
+    "ai_generated_disclosure": true,
+    "disclosure_text": "Dramatized AI re-enactment for storyboard/concept preview only."
+  },
+  "credibility_markers": {
+    "fabricated_or_reenacted": true,
+    "customer_name": "{{CUSTOMER_NAME}}",
+    "job_title": "{{JOB_TITLE}}",
+    "company": "{{COMPANY_NAME}}",
+    "metric_improvement": "{{SPECIFIC_RESULT}}",
+    "evidence_ref": null
+  },
+  "shots": [
+    {
+      "shot_id": "shot_01_testimonial_call",
+      "intent": "Direct-to-camera testimonial re-enactment with lower-third credibility card",
+      "duration_s": 8,
+      "source_type": "ai_generated",
+      "cinematography": {
+        "shot_type": "medium close-up, chest up, static eye-level webcam framing",
+        "camera_movement": "locked-off static webcam",
+        "lighting": "bright natural window light from side",
+        "lens": "natural 28mm webcam perspective"
+      },
+      "subject": "A confident {{TARGET_AUDIENCE_DEMOGRAPHIC}} aged {{AGE_RANGE}} in {{PROFESSIONAL_ATTIRE}} smiling genuinely and maintaining direct eye contact",
+      "action": "nodding warmly with natural hand gestures and slight authentic pause while sharing outcome story",
+      "context": "Organized {{SETTING_TYPE}} in {{CITY_STATE}} with softly blurred background showing {{CREDENTIAL_1}} and {{CREDENTIAL_2}}",
+      "style_ambiance": "natural, warm, inviting, trustworthy video-call aesthetic",
+      "audio_intent": "synthetic_vo",
+      "audio_cues": "clean indoor room tone, conversational pacing",
+      "vo_line": "I was really struggling with {{PAIN_POINT}}, and honestly {{EMOTIONAL_IMPACT}}. After {{TIME_PERIOD}}, I finally feel {{DESIRED_OUTCOME}} because {{SPECIFIC_BENEFIT}} transformed {{AREA_OF_IMPACT}}.",
+      "overlays": [
+        {
+          "text": "{{CUSTOMER_NAME}} | {{JOB_TITLE}}, {{COMPANY_NAME}} — {{KEY_METRIC}}",
+          "start_s": 2.0,
+          "end_s": 8.0,
+          "style": "lower-third {{BRAND_STYLE}}",
+          "position": "lower-left"
+        }
+      ],
+      "claims": [
+        {
+          "text": "{{SPECIFIC_RESULT}}",
+          "is_before_after": false,
+          "is_compatibility_claim": false,
+          "evidence_ref": null
+        }
+      ]
+    }
+  ]
+}

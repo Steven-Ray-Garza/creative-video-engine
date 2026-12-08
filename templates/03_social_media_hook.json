@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.0",
+  "template_id": "03_social_media_hook",
+  "prompt_type": "social_media_hook",
+  "master_brand_id": "MASTER_BRAND_TEMPLATE_V1",
+  "title": "Quick-Hit Social Media Hook — {{HOOK_STYLE}}",
+  "objective": "Maximum scroll-stopping retention in the first 1–3 seconds for vertical feeds.",
+  "target_audience": "{{SUBJECT_TYPE}}",
+  "emotional_arc": {
+    "starting_emotion": "curiosity and surprise",
+    "middle_emotion": "intrigue",
+    "ending_emotion": "desire to keep watching"
+  },
+  "export_specs": {
+    "aspect_ratio": "9:16",
+    "resolution": "1080p",
+    "format": "mp4"
+  },
+  "disclosure": {
+    "ai_generated_disclosure": true,
+    "disclosure_text": "Includes AI-assisted visual hook."
+  },
+  "shots": [
+    {
+      "shot_id": "shot_01_pattern_interrupt",
+      "intent": "High-energy vertical scroll-stopper using {{HOOK_STYLE}} and {{HOOK_TYPE}}",
+      "duration_s": 4,
+      "source_type": "ai_generated",
+      "cinematography": {
+        "shot_type": "extreme close-up cutting to dutch-angle quick pull-back",
+        "camera_movement": "dynamic {{CAMERA_MOVEMENT}} with {{OPENING_EFFECT}} transition",
+        "lighting": "crisp high-contrast studio key",
+        "lens": "24mm wide dynamic"
+      },
+      "subject": "Energetic {{SUBJECT_TYPE}} framed center-vertical for mobile",
+      "action": "executing {{DYNAMIC_ACTION}} alongside {{UNEXPECTED_VISUAL}} that immediately {{ACTION_VERB}} the viewer's scroll",
+      "context": "Clean high-contrast modern backdrop styled with {{BRAND_ACCENT_COLOR}} accents",
+      "style_ambiance": "fast-paced, urgent, punchy vertical editorial",
+      "audio_intent": "sfx",
+      "audio_cues": "high-energy percussive hit, {{WHOOSH}}, {{IMPACT}}, {{NOTIFICATION}}",
+      "vo_line": "{{OPTIONAL_VO}}",
+      "overlays": [
+        {
+          "text": "{{HOOK_TEXT}}",
+          "start_s": 0.2,
+          "end_s": 1.8,
+          "style": "bold large high-contrast {{TEXT_ANIMATION}}",
+          "position": "center"
+        },
+        {
+          "text": "{{HOOK_STATEMENT}}",
+          "start_s": 1.8,
+          "end_s": 4.0,
+          "style": "bold large high-contrast {{TEXT_ANIMATION}}",
+          "position": "center"
+        }
+      ],
+      "claims": []
+    }
+  ]
+}

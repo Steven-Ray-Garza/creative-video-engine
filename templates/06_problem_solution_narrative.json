@@ -1,0 +1,177 @@
+{
+  "schema_version": "2.0",
+  "template_id": "06_problem_solution_narrative",
+  "prompt_type": "problem_solution_narrative",
+  "master_brand_id": "MASTER_BRAND_TEMPLATE_V1",
+  "title": "30-Second Problem-Solution Ad — {{PRODUCT_NAME}}",
+  "objective": "Take the viewer from relatable pain and agitation to clear solution, transformation, and singular CTA.",
+  "target_audience": "{{DETAILED_PERSONA}}",
+  "emotional_arc": {
+    "starting_emotion": "frustration",
+    "middle_emotion": "hope and relief",
+    "ending_emotion": "empowerment"
+  },
+  "export_specs": {
+    "aspect_ratio": "{{ASPECT_RATIO}}",
+    "resolution": "1080p",
+    "format": "mp4"
+  },
+  "disclosure": {
+    "ai_generated_disclosure": true,
+    "disclosure_text": "Commercial combines AI-generated illustrative scenes with real product demonstration."
+  },
+  "shots": [
+    {
+      "shot_id": "act_01_problem",
+      "intent": "Act 1: Problem Identification",
+      "duration_s": 8,
+      "source_type": "ai_generated",
+      "cinematography": {
+        "shot_type": "close-up on stressed face panning across chaotic desk",
+        "camera_movement": "slightly restless handheld documentary",
+        "lighting": "harsh unflattering late-hour overhead light",
+        "lens": "35mm handheld"
+      },
+      "subject": "{{PERSONA_DESCRIPTION}} ({{TARGET_AUDIENCE}}) frustrated and overwhelmed",
+      "action": "struggling with {{TASK}} amid mounting notifications and late-hour clock pressure",
+      "context": "Cluttered stressful {{REALISTIC_LOCATION}} ({{SETTING}}) showing {{PRIMARY_PAIN}}",
+      "style_ambiance": "relatable, tense, cool desaturated realism",
+      "audio_intent": "human_vo_external",
+      "audio_cues": "minimal tense pulse under external human voice-over",
+      "vo_line": "{{PAIN_POINT_STATEMENT}}",
+      "overlays": [
+        {
+          "text": "{{PAIN_POINT_QUESTION}}",
+          "start_s": 2.0,
+          "end_s": 7.5,
+          "style": "bold urgent headline",
+          "position": "upper-center"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "shot_id": "act_02_agitation",
+      "intent": "Act 2: Agitation of consequences",
+      "duration_s": 6,
+      "source_type": "ai_generated",
+      "cinematography": {
+        "shot_type": "rapid rhythmic close-ups of calendar alerts, late desk, and exhausted posture",
+        "camera_movement": "fast punchy cuts with subtle push-ins",
+        "lighting": "high-contrast moody screen glow",
+        "lens": "50mm tight framing"
+      },
+      "subject": "Exhausted {{TARGET_AUDIENCE}} facing {{STRUGGLING_WITH}}",
+      "action": "reacting to missed deadline alerts as workload piles higher",
+      "context": "Darkened office after hours emphasizing escalating cost of inaction",
+      "style_ambiance": "urgent, pressured, high-stakes editorial",
+      "audio_intent": "human_vo_external",
+      "audio_cues": "building rhythmic pulse and subtle notification pings",
+      "vo_line": "{{CONSEQUENCE_STATEMENT}}",
+      "overlays": [
+        {
+          "text": "While your competitors move ahead...",
+          "start_s": 2.0,
+          "end_s": 5.8,
+          "style": "urgent contrasting banner",
+          "position": "center"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "shot_id": "act_03_solution",
+      "intent": "Act 3: Solution Introduction (real product footage)",
+      "duration_s": 6,
+      "source_type": "real_footage",
+      "cinematography": {
+        "shot_type": "clean product showcase and satisfied operator medium shot",
+        "camera_movement": "smooth confident dolly push-in",
+        "lighting": "bright natural optimistic daylight",
+        "lens": "50mm crisp commercial"
+      },
+      "subject": "{{TARGET_AUDIENCE}} calmly engaging with {{YOUR_SOLUTION}} ({{SHOWCASE_TYPE}})",
+      "action": "demonstrating {{FEATURE_1}} and {{FEATURE_2}} smoothly with visible relief",
+      "context": "Same workspace now clean, organized, and bright",
+      "style_ambiance": "clean, warm, uplifting modern SaaS commercial",
+      "audio_intent": "human_vo_external",
+      "audio_cues": "uplifting musical lift at transition",
+      "vo_line": "{{PRODUCT_INTRODUCTION}}",
+      "overlays": [
+        {
+          "text": "Introducing {{PRODUCT_NAME}}",
+          "start_s": 1.0,
+          "end_s": 5.5,
+          "style": "confident clean title",
+          "position": "lower-left"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "shot_id": "act_04_transformation",
+      "intent": "Act 4: Transformation Result backed by real footage evidence",
+      "duration_s": 6,
+      "source_type": "real_footage",
+      "cinematography": {
+        "shot_type": "polished medium shot and crisp results dashboard view",
+        "camera_movement": "steady lateral slider",
+        "lighting": "bright aspirational architectural daylight",
+        "lens": "35mm prime"
+      },
+      "subject": "Confident empowered {{TARGET_AUDIENCE}} achieving {{GOAL_STATE}}",
+      "action": "completing work effortlessly and smiling at clean verified output ({{WANTS_TO_ACHIEVE}})",
+      "context": "Calm optimized workspace displaying {{TIME_SAVED}}, {{PRODUCTIVITY_GAIN}}, and {{COST_REDUCTION}}",
+      "style_ambiance": "polished, vibrant, confident achievement",
+      "audio_intent": "human_vo_external",
+      "audio_cues": "triumphant upbeat groove",
+      "vo_line": "{{OUTCOME_STATEMENT}}",
+      "overlays": [
+        {
+          "text": "{{TIME_SAVED}} | {{PRODUCTIVITY_GAIN}}",
+          "start_s": 1.0,
+          "end_s": 5.5,
+          "style": "clean data-driven callout",
+          "position": "lower-center"
+        }
+      ],
+      "claims": [
+        {
+          "text": "{{TIME_SAVED}} and {{PRODUCTIVITY_GAIN}}",
+          "is_before_after": false,
+          "is_compatibility_claim": false,
+          "evidence_ref": "{{EVIDENCE_REF}}"
+        }
+      ]
+    },
+    {
+      "shot_id": "act_05_cta",
+      "intent": "Act 5: Singular Call to Action end-card",
+      "duration_s": 4,
+      "source_type": "ai_generated",
+      "cinematography": {
+        "shot_type": "clean centered graphic end-card",
+        "camera_movement": "subtle scale pulse on CTA element",
+        "lighting": "crisp even studio luminance",
+        "lens": "clean flat motion-design framing"
+      },
+      "subject": "Prominent {{PRODUCT_NAME}} brand mark and clear action button",
+      "action": "pulsing softly with light accent sweep",
+      "context": "Minimal {{BRAND_COLOR}} and clean neutral backdrop",
+      "style_ambiance": "decisive, clear, high-trust brand close",
+      "audio_intent": "human_vo_external",
+      "audio_cues": "clean resolving chime",
+      "vo_line": "{{CALL_TO_ACTION}}",
+      "overlays": [
+        {
+          "text": "{{CTA_TEXT}} — {{INCENTIVE}}",
+          "start_s": 0.3,
+          "end_s": 4.0,
+          "style": "bold action-oriented button callout",
+          "position": "center"
+        }
+      ],
+      "claims": []
+    }
+  ]
+}

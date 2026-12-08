@@ -1,0 +1,56 @@
+{
+  "template_id": "MASTER_BRAND_TEMPLATE_V1",
+  "template_type": "brand_foundation",
+  "brand_identity": {
+    "brand_name": "Northstar Grooming",
+    "color_palette": {
+      "primary": "#0F172A",
+      "secondary": "#1E293B",
+      "accent": "#F97316",
+      "neutral": "#F8FAFC"
+    },
+    "mood_signature": "crisp, grounded, modern editorial",
+    "brand_personality": [
+      "direct",
+      "practical",
+      "transparent"
+    ],
+    "voice_characteristics": "calm, clear, zero-hype operator",
+    "forbidden_elements": [
+      "neon glitch",
+      "cheesy stock thumbs-up"
+    ]
+  },
+  "visual_signature": {
+    "lighting_signature": {
+      "type": "soft architectural daylight",
+      "color_temperature": "NEUTRAL",
+      "style": "clean key with crisp edge rim"
+    },
+    "composition_rules": {
+      "framing": "rule-of-thirds with clean depth",
+      "negative_space": "MEDIUM",
+      "subject_placement": "off-center leaving safe caption zone"
+    },
+    "pacing": "purposeful editorial rhythm",
+    "transition_style": "clean match cuts"
+  },
+  "audio_signature": {
+    "music_genre": "minimal warm electronic pulse",
+    "tempo": "100-110 BPM",
+    "sound_design": "crisp tactile foley",
+    "voice_over_style": "external human studio voice-over"
+  },
+  "camera_signature": {
+    "preferred_movements": [
+      "smooth dolly push-in",
+      "steady lateral slider"
+    ],
+    "shot_types": [
+      "medium close-up",
+      "macro product detail"
+    ],
+    "camera_style": "cinematic documentary hybrid",
+    "lens_characteristics": "35mm and 50mm prime, shallow depth of field"
+  }
+}

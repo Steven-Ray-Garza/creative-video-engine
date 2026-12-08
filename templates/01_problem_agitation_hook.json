@@ -1,0 +1,54 @@
+{
+  "schema_version": "2.0",
+  "template_id": "01_problem_agitation_hook",
+  "prompt_type": "problem_agitation_hook",
+  "master_brand_id": "MASTER_BRAND_TEMPLATE_V1",
+  "title": "Problem/Agitation Hook — {{TARGET_AUDIENCE}}",
+  "objective": "Capture attention in the first 3 seconds by demonstrating deep understanding of customer pain.",
+  "target_audience": "{{TARGET_AUDIENCE}}",
+  "emotional_arc": {
+    "starting_emotion": "frustrated",
+    "middle_emotion": "tense",
+    "ending_emotion": "overwhelmed"
+  },
+  "export_specs": {
+    "aspect_ratio": "{{ASPECT_RATIO}}",
+    "resolution": "1080p",
+    "format": "mp4"
+  },
+  "disclosure": {
+    "ai_generated_disclosure": true,
+    "disclosure_text": "Contains AI-generated illustrative visuals."
+  },
+  "shots": [
+    {
+      "shot_id": "shot_01_pain_closeup",
+      "intent": "Problem agitation hook establishing immediate customer struggle",
+      "duration_s": 6,
+      "source_type": "ai_generated",
+      "cinematography": {
+        "shot_type": "extreme close-up pulling back to chaotic medium wide",
+        "camera_movement": "handheld with slight urgency, quick zoom out at 2 seconds",
+        "lighting": "harsh unflattering {{LIGHTING_TYPE}}",
+        "lens": "35mm handheld documentary"
+      },
+      "subject": "A relatable {{TARGET_AUDIENCE_DEMOGRAPHIC}} aged {{AGE_RANGE}} wearing {{ATTIRE_DESCRIPTION}}, visibly frustrated",
+      "action": "sighing deeply, rubbing temples, staring at screen while attempting to {{PAINFUL_TASK}} and checking watch repeatedly",
+      "context": "A realistic cluttered {{LOCATION}} ({{SETTING_TYPE}}) during {{TIME_INDICATOR}} featuring {{ELEMENT_1}}, {{ELEMENT_2}}, and {{ELEMENT_3}}",
+      "style_ambiance": "stressed, time-crunched, slightly desaturated documentary realism",
+      "audio_intent": "sfx",
+      "audio_cues": "muted clock tick, keyboard clatter, heavy sigh",
+      "vo_line": "",
+      "overlays": [
+        {
+          "text": "{{PROBLEM_STATEMENT}}",
+          "start_s": 1.0,
+          "end_s": 5.5,
+          "style": "bold high-contrast {{BRAND_ACCENT_COLOR}}",
+          "position": "upper-center"
+        }
+      ],
+      "claims": []
+    }
+  ]
+}
