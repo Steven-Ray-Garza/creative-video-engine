@@ -1,0 +1,64 @@
+name: Bug Report
+description: Report a compiler, planner, renderer, compliance, MCP server, or adapter bug.
+title: "[bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      options:
+        - tools/compiler.py
+        - tools/planner.py
+        - tools/renderers.py
+        - tools/compliance.py
+        - tools/mcp_server.py
+        - adapters/
+        - providers/ or profiles/
+        - schemas/ or templates/
+        - scripts/validate.py or CI
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Concise description of the bug and observed exit code or error message.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproduction Command
+      description: Exact command (PowerShell or bash) and minimal JSON snippet to reproduce.
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What should have happened according to core/guardrails.md or provider specs?
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: Environment (OS & Python Version)
+      placeholder: "Windows 11 PowerShell 5.1 / Python 3.12"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-Submission Checks
+      options:
+        - label: I ran `python scripts/validate.py` and confirmed whether baseline gates pass.
+          required: true
+        - label: I removed all API keys, secrets, and local user paths from pasted logs.
+          required: true

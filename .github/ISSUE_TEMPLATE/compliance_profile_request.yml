@@ -1,0 +1,28 @@
+name: Compliance Profile Request
+description: Propose a new data-driven compliance profile in profiles/<id>.json (e.g., Meta Ads, YouTube, FTC).
+title: "[compliance]: "
+labels: ["compliance", "enhancement"]
+body:
+  - type: input
+    id: profile_id
+    attributes:
+      label: Target Platform or Policy Profile ID
+      placeholder: "meta_ads_health"
+    validations:
+      required: true
+
+  - type: input
+    id: policy_url
+    attributes:
+      label: Official Policy / Regulatory Reference URL
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: rules
+    attributes:
+      label: Deterministic Rules to Enforce (Exit Code 4)
+      description: Specify blocked templates, allowed audio_intent values, required real_footage counts, disclosure rules, and claim/evidence requirements.
+    validations:
+      required: true

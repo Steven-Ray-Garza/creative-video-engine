@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/Steven-Ray-Garza/creative-video-engine/blob/main/SECURITY.md
+    about: Report security vulnerabilities privately per SECURITY.md instead of opening a public issue.

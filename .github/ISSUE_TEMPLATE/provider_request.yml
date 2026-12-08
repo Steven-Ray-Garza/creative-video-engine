@@ -1,0 +1,39 @@
+name: Provider Capability Request or Update
+description: Propose a new video model spec or update verified capabilities in providers/<id>.json.
+title: "[provider]: "
+labels: ["provider", "enhancement"]
+body:
+  - type: input
+    id: provider_id
+    attributes:
+      label: Provider / Model ID
+      placeholder: "kling-4.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Verification Status
+      options:
+        - verified (official first-party API documentation)
+        - aggregator_verified (verified via Kie.ai / Higgsfield / aggregator docs)
+        - unverified (manual handoff / web UI only)
+    validations:
+      required: true
+
+  - type: input
+    id: source_url
+    attributes:
+      label: Primary Documentation URL
+      placeholder: "https://..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: capabilities
+    attributes:
+      label: Documented Capabilities & Conditional Rules
+      description: List allowed durations, aspect ratios, resolutions, native audio, negative prompt support, and any conditional rules (mark unknown fields as unverified).
+    validations:
+      required: true
