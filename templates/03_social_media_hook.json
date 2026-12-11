@@ -27,8 +27,8 @@
       "duration_s": 4,
       "source_type": "ai_generated",
       "cinematography": {
-        "shot_type": "extreme close-up cutting to dutch-angle quick pull-back",
-        "camera_movement": "dynamic {{CAMERA_MOVEMENT}} with {{OPENING_EFFECT}} transition",
+        "shot_type": "crisp vertical medium close-up",
+        "camera_movement": "dynamic {{CAMERA_MOVEMENT}} settling smoothly on {{OPENING_EFFECT}}",
         "lighting": "crisp high-contrast studio key",
         "lens": "24mm wide dynamic"
       },

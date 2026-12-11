@@ -1,6 +1,6 @@
-"""Video prompt hygiene & Veo-3 prose sanitizer (pure Python stdlib).
+"""Video prompt hygiene & 1-beat Veo-3 prose sanitizer (v0.2, pure Python stdlib).
 
-Prevents common video-generation artifacts exposed in live production renders:
+Prevents video-generation artifacts exposed in live production renders:
   1. Converts literal `#RRGGBB` hex codes (e.g. `#0F172A`, `#F97316`, `#F8FAFC`)
      into natural color words so models never render hex strings onto screens
      or flood nearby props with flat neon paint.
@@ -8,9 +8,14 @@ Prevents common video-generation artifacts exposed in live production renders:
      `[Context]`, `[Style & Ambiance]`, `[Audio]`, `[Visual Discipline]`) into
      clean cinematographic prose for Veo 3 / Veo 3.1 / Kling 3.0.
   3. Removes positive-prompt "completely free of ..." negative-concept lists that
-     can inadvertently prime diffusion/video models to spawn unwanted visuals.
-  4. Deduplicates redundant phrases (e.g. `30-40 year old ... aged 30-40`) and
-     cleans misplaced `keyboard clatter` SFX from locker-room/bathroom scenes.
+     can inadvertently prime video models to spawn unwanted visuals.
+  4. Deduplicates redundant phrases (e.g. `30-40 year old ... aged 30-40`).
+  5. Removes misplaced `keyboard clatter` SFX from locker-room/bathroom scenes
+     WHILE preserving valid comma separation between remaining audio cues.
+  6. Provides 1-beat template refactoring helpers (`refactor_template_to_one_beat`,
+     `sanitize_sample_variables`) to eliminate mid-clip whip-zoom cuts,
+     vampire-mirror reflections, garbled phone screens, and conflicting multi-hand
+     action stacks across upstream templates.
 """
 
 from __future__ import annotations
@@ -63,8 +68,28 @@ _DUP_AGE_RE = re.compile(
     r"\b(\d{1,2}\s*-\s*\d{1,2})\s+year\s+old\b([^.]{0,60}?)\baged\s+\1\b",
     re.IGNORECASE,
 )
+_HARDCODED_AGED_RE = re.compile(r"\s+\baged\s+\d{1,2}\s*-\s*\d{1,2}\b", re.IGNORECASE)
 _LOCKER_CONTEXT_RE = re.compile(r"\b(locker\s*room|gym\s*sink|shower|bathroom|post-workout)\b", re.IGNORECASE)
-_KEYBOARD_SFX_RE = re.compile(r",?\s*\bkeyboard\s+clatter\b,?", re.IGNORECASE)
+
+# Comma-safe removal of unwanted SFX tokens from comma-delimited phrases
+_SFX_ITEM_RE_TMPL = r"(?:,\s*)?\b{term}\b(?:\s*,)?"
+
+
+def _remove_comma_item(text: str, term_regex: str) -> str:
+    """Remove a single item from a comma-separated list while preserving commas between neighbors."""
+    # Case 1: middle item ", term," -> ", "
+    out = re.sub(rf",\s*\b{term_regex}\b\s*,", ", ", text, flags=re.IGNORECASE)
+    # Case 2: leading item "term, " -> ""
+    out = re.sub(rf"\b{term_regex}\b\s*,\s*", "", out, flags=re.IGNORECASE)
+    # Case 3: trailing item ", term" -> ""
+    out = re.sub(rf",\s*\b{term_regex}\b", "", out, flags=re.IGNORECASE)
+    # Case 4: standalone item
+    out = re.sub(rf"\b{term_regex}\b", "", out, flags=re.IGNORECASE)
+    # Tidy dangling separators after colons or repeated commas
+    out = re.sub(r":\s*,\s*", ": ", out)
+    out = re.sub(r",\s*,+", ", ", out)
+    out = re.sub(r",\s*\.", ".", out)
+    return out
 
 
 def hex_to_natural_color(hex_code: str) -> str:
@@ -113,9 +138,7 @@ def clean_video_prompt(prompt: str, *, strip_negative_list: bool = True) -> str:
     out = _DUP_AGE_RE.sub(r"\1-year-old\2", out)
 
     if _LOCKER_CONTEXT_RE.search(out):
-        out = _KEYBOARD_SFX_RE.sub("", out)
-        out = re.sub(r":\s*,", ": ", out)
-        out = re.sub(r",\s*,+", ", ", out)
+        out = _remove_comma_item(out, r"keyboard\s+clatter")
 
     out = re.sub(r"\.{2,}", ".", out)
     out = re.sub(r"\s+([.,;:])", r"\1", out)
@@ -124,29 +147,179 @@ def clean_video_prompt(prompt: str, *, strip_negative_list: bool = True) -> str:
     return out.strip()
 
 
-def sanitize_template_audio_cues(template_obj: dict[str, Any]) -> tuple[dict[str, Any], int]:
-    """Scrub misplaced office SFX (e.g. keyboard clatter) from locker-room/bath template JSONs."""
-    changes = 0
+# --- 1-Beat Template & Sample Variable Refactoring Rules (v0.2) ---
+_SHOT_TYPE_REWRITES: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"extreme close-up pulling back to chaotic medium wide", re.IGNORECASE), "grounded medium close-up"),
+    (re.compile(r"extreme close-up cutting to dutch-angle quick pull-back", re.IGNORECASE), "crisp vertical medium close-up"),
+    (re.compile(r"\bcutting to\b[^,.]*", re.IGNORECASE), ""),
+    (re.compile(r"\bchaotic\b", re.IGNORECASE), "natural"),
+    (re.compile(r"\bdutch-angle\b", re.IGNORECASE), "eye-level"),
+    (re.compile(r"\bwhip[- ]pan\b[^,.]*", re.IGNORECASE), "smooth handheld tracking"),
+    (re.compile(r"\bcrash zoom\b[^,.]*", re.IGNORECASE), "subtle slow push-in"),
+)
+
+_CAMERA_MOVE_REWRITES: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r",?\s*quick zoom out at \d+\s*seconds?", re.IGNORECASE), ""),
+    (re.compile(r",?\s*snap zoom[^,.]*", re.IGNORECASE), ""),
+    (re.compile(r",?\s*whip[- ]pan[^,.]*", re.IGNORECASE), ""),
+    (re.compile(r"handheld with slight urgency", re.IGNORECASE), "steady 35mm handheld with subtle natural micro-movement"),
+    (re.compile(r"with\s+\{\{OPENING_EFFECT\}\}\s+transition", re.IGNORECASE), "settling smoothly on {{OPENING_EFFECT}}"),
+)
+
+_ACTION_REWRITES: tuple[tuple[re.Pattern[str], str], ...] = (
+    # Eliminate simultaneous 3-arm triggers ("sighing deeply, rubbing temples, staring at screen while ... and checking watch repeatedly")
+    (
+        re.compile(
+            r"sighing deeply,\s*rubbing temples,\s*staring at screen while\s+",
+            re.IGNORECASE,
+        ),
+        "pausing briefly while ",
+    ),
+    (
+        re.compile(r"\s+and checking watch repeatedly", re.IGNORECASE),
+        ", then exhaling slowly",
+    ),
+    (
+        re.compile(r"\brubbing temples,?\s*", re.IGNORECASE),
+        "",
+    ),
+    (
+        re.compile(r"\bstaring at (?:a |the )?(?:phone |laptop )?screen\b", re.IGNORECASE),
+        "focusing intently on the counter ahead",
+    ),
+    (
+        re.compile(r"\bchecking (?:his |her |their )?watch repeatedly\b", re.IGNORECASE),
+        "exhaling heavily and shaking droplets from hands",
+    ),
+)
+
+_CONTEXT_REWRITES: tuple[tuple[re.Pattern[str], str], ...] = (
+    # Eliminate vampire-mirror reflections & garbled phone screen / alarm triggers
+    (re.compile(r"\bfogged mirror\b", re.IGNORECASE), "wet matte ceramic tile wall"),
+    (re.compile(r"\bsteamy mirror\b", re.IGNORECASE), "steamy tiled wall"),
+    (re.compile(r"\bbathroom mirror\b", re.IGNORECASE), "wet tiled wall"),
+    (re.compile(r"\bglowing phone calendar alert\b", re.IGNORECASE), "subtle steam rising from a running chrome faucet"),
+    (re.compile(r"\bglowing phone screen\b", re.IGNORECASE), "matte stainless steel sink counter"),
+    (re.compile(r"\bleaking plastic travel bottle\b", re.IGNORECASE), "cluttered plastic travel bottle on the wet counter"),
+)
+
+_SAMPLE_VAR_REWRITES: tuple[tuple[re.Pattern[str], str], ...] = (
+    (
+        re.compile(
+            r"attempting to wash off post-workout grime in five minutes before a client call",
+            re.IGNORECASE,
+        ),
+        "leaning over a wet tiled sink and slowly splashing cool water onto face from a running chrome faucet",
+    ),
+    (re.compile(r"\bfogged mirror\b", re.IGNORECASE), "wet matte ceramic tile wall"),
+    (re.compile(r"\bglowing phone calendar alert\b", re.IGNORECASE), "warm morning steam rising from the running faucet"),
+    (re.compile(r"\bleaking plastic travel bottle\b", re.IGNORECASE), "cluttered travel toiletries along the wet counter"),
+)
+
+
+def _apply_rewrites(text: str, rules: tuple[tuple[re.Pattern[str], str], ...]) -> str:
+    out = text
+    for pat, repl in rules:
+        out = pat.sub(repl, out)
+    out = re.sub(r"\s+([.,;:])", r"\1", out)
+    out = re.sub(r",\s*,+", ", ", out)
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    return out.strip(" ,")
+
+
+def refactor_template_to_one_beat(template_obj: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
+    """Refactor a template JSON object in-place to follow the proven 1-beat Veo-3 formula.
+
+    Preserves all schema fields, shot IDs, claims, overlays, and {{PLACEHOLDER}} variables.
+    Returns (updated_template, list_of_change_descriptions).
+    """
+    notes: list[str] = []
     shots = template_obj.get("shots")
     if not isinstance(shots, list):
-        return template_obj, 0
-    for shot in shots:
+        return template_obj, notes
+
+    for idx, shot in enumerate(shots):
         if not isinstance(shot, dict):
             continue
-        ctx_blob = " ".join(
-            str(shot.get(k, "")) for k in ("context", "action", "subject", "style_ambiance")
-        )
+        sid = str(shot.get("shot_id") or f"shot_{idx + 1}")
+
+        # 1. Cinematography: single locked/steady camera setup, zero mid-clip cuts or whip zooms
+        cine = shot.get("cinematography")
+        if isinstance(cine, dict):
+            st = cine.get("shot_type")
+            if isinstance(st, str):
+                new_st = _apply_rewrites(st, _SHOT_TYPE_REWRITES)
+                if new_st and new_st != st:
+                    cine["shot_type"] = new_st
+                    notes.append(f"{sid}.cinematography.shot_type")
+
+            cm = cine.get("camera_movement")
+            if isinstance(cm, str):
+                new_cm = _apply_rewrites(cm, _CAMERA_MOVE_REWRITES)
+                if new_cm and new_cm != cm:
+                    cine["camera_movement"] = new_cm
+                    notes.append(f"{sid}.cinematography.camera_movement")
+
+        # 2. Subject: strip redundant hardcoded "aged 30-40" when {{TARGET_AUDIENCE}} is present
+        subj = shot.get("subject")
+        if isinstance(subj, str) and "{{" in subj and _HARDCODED_AGED_RE.search(subj):
+            new_subj = _HARDCODED_AGED_RE.sub("", subj)
+            new_subj = re.sub(r"[ \t]{2,}", " ", new_subj).strip()
+            if new_subj != subj:
+                shot["subject"] = new_subj
+                notes.append(f"{sid}.subject (deduped age)")
+
+        # 3. Action: eliminate simultaneous conflicting hand actions (3-arm triggers)
+        act = shot.get("action")
+        if isinstance(act, str):
+            new_act = _apply_rewrites(act, _ACTION_REWRITES)
+            if new_act and new_act != act:
+                shot["action"] = new_act
+                notes.append(f"{sid}.action (1-beat hand coherence)")
+
+        # 4. Context: remove mirror & glowing-screen triggers
+        ctx = shot.get("context")
+        if isinstance(ctx, str):
+            new_ctx = _apply_rewrites(ctx, _CONTEXT_REWRITES)
+            if new_ctx and new_ctx != ctx:
+                shot["context"] = new_ctx
+                notes.append(f"{sid}.context (mirror/screen-free)")
+
+        # 5. Audio cues: strip office keyboard clatter & harsh ticking/alarm triggers cleanly
         cues = shot.get("audio_cues")
-        if isinstance(cues, str) and _KEYBOARD_SFX_RE.search(cues):
-            if _LOCKER_CONTEXT_RE.search(ctx_blob) or "{{" in ctx_blob:
-                cleaned = _KEYBOARD_SFX_RE.sub("", cues)
-                cleaned = re.sub(r",\s*,+", ", ", cleaned).strip(" ,")
-                if not cleaned:
-                    cleaned = "natural room ambience, subtle movement foley, heavy sigh"
-                if cleaned != cues:
-                    shot["audio_cues"] = cleaned
-                    changes += 1
-    return template_obj, changes
+        if isinstance(cues, str):
+            new_cues = cues
+            new_cues = _remove_comma_item(new_cues, r"keyboard\s+clatter")
+            new_cues = _remove_comma_item(new_cues, r"muted\s+clock\s+tick")
+            new_cues = _remove_comma_item(new_cues, r"clock\s+tick")
+            new_cues = re.sub(r"\s+", " ", new_cues).strip(" ,")
+            if not new_cues:
+                new_cues = "steady natural room ambience, crisp physical foley, soft heavy exhale"
+            elif new_cues.lower() == "heavy sigh":
+                new_cues = "steady running water, soft room ambience, one heavy exhale"
+            if new_cues != cues:
+                shot["audio_cues"] = new_cues
+                notes.append(f"{sid}.audio_cues (scene-matched SFX)")
+
+    return template_obj, notes
+
+
+def sanitize_sample_variables(vars_obj: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
+    """Apply 1-beat mirror/screen/hand coherence cleanup to examples/sample_vars_*.json."""
+    notes: list[str] = []
+    for k, v in list(vars_obj.items()):
+        if isinstance(v, str):
+            new_v = _apply_rewrites(v, _SAMPLE_VAR_REWRITES)
+            if new_v != v:
+                vars_obj[k] = new_v
+                notes.append(f"var:{k}")
+    return vars_obj, notes
+
+
+def sanitize_template_audio_cues(template_obj: dict[str, Any]) -> tuple[dict[str, Any], int]:
+    """Backward-compatible wrapper returning count of cleaned audio_cues fields."""
+    updated, notes = refactor_template_to_one_beat(template_obj)
+    return updated, sum(1 for n in notes if ".audio_cues" in n)
 
 
 if __name__ == "__main__":
@@ -162,7 +335,34 @@ if __name__ == "__main__":
     assert "[Cinematography]" not in cleaned and "[Visual Discipline]" not in cleaned
     assert "aged 30-40" not in cleaned
     assert "keyboard clatter" not in cleaned
+    assert "muted clock tick, heavy sigh" in cleaned, f"Comma dropped in: {cleaned}"
     assert "neon glitch" not in cleaned
     assert ".." not in cleaned
     assert "deep slate navy" in cleaned and "warm burnt orange" in cleaned
-    print("[PASS] prompt_hygiene self-test passed.")
+
+    # Test 1-beat template refactor preserves {{VARS}} and removes 3-arm / mirror / whip-zoom triggers
+    tpl = {
+        "template_id": "03_problem_agitation",
+        "shots": [{
+            "shot_id": "shot_01_pain_closeup",
+            "cinematography": {
+                "shot_type": "extreme close-up pulling back to chaotic medium wide",
+                "camera_movement": "handheld with slight urgency, quick zoom out at 2 seconds",
+                "lighting": "cool overhead fluorescent",
+                "lens": "35mm",
+            },
+            "subject": "A relatable {{TARGET_AUDIENCE}} aged 30-40 wearing damp athletic tee",
+            "action": "sighing deeply, rubbing temples, staring at screen while {{PAIN_ACTION}} and checking watch repeatedly",
+            "context": "A realistic cluttered {{LOCATION}} featuring fogged mirror, leaking plastic travel bottle, and glowing phone calendar alert",
+            "audio_cues": "muted clock tick, keyboard clatter, heavy sigh",
+        }],
+    }
+    tpl_out, changes = refactor_template_to_one_beat(tpl)
+    s0 = tpl_out["shots"][0]
+    assert "{{TARGET_AUDIENCE}}" in s0["subject"] and "aged 30-40" not in s0["subject"]
+    assert "{{PAIN_ACTION}}" in s0["action"] and "rubbing temples" not in s0["action"] and "watch" not in s0["action"]
+    assert "{{LOCATION}}" in s0["context"] and "mirror" not in s0["context"] and "phone" not in s0["context"]
+    assert "quick zoom out" not in s0["cinematography"]["camera_movement"]
+    assert "keyboard clatter" not in s0["audio_cues"] and "clock tick" not in s0["audio_cues"]
+    assert len(changes) >= 5
+    print(f"[PASS] prompt_hygiene v0.2 self-test passed ({len(changes)} template 1-beat rules verified).")

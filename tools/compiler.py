@@ -183,8 +183,8 @@ def main(argv: list[str] | None = None) -> int:
 
     parser.print_help()
     return 1
-# --- v0.1.1 prompt_hygiene wrapper ---
-def _sanitize_compiled_plan_v011(plan: dict) -> dict:
+# --- v0.2.0 prompt_hygiene wrapper ---
+def _sanitize_compiled_plan_v020(plan: dict) -> dict:
     from tools.prompt_hygiene import clean_video_prompt
     clips = plan.get("clips")
     if isinstance(clips, list):
@@ -206,13 +206,13 @@ def _sanitize_compiled_plan_v011(plan: dict) -> dict:
     return plan
 
 
-_orig_compile_video_plan_v011 = compile_video_plan
+_orig_compile_video_plan_v020 = compile_video_plan
 
 
 def compile_video_plan(*args, **kwargs):  # type: ignore[no-redef]
-    plan = _orig_compile_video_plan_v011(*args, **kwargs)
+    plan = _orig_compile_video_plan_v020(*args, **kwargs)
     if isinstance(plan, dict):
-        return _sanitize_compiled_plan_v011(plan)
+        return _sanitize_compiled_plan_v020(plan)
     return plan
 
 

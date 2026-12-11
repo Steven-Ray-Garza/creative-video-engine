@@ -27,17 +27,17 @@
       "duration_s": 6,
       "source_type": "ai_generated",
       "cinematography": {
-        "shot_type": "extreme close-up pulling back to chaotic medium wide",
-        "camera_movement": "handheld with slight urgency, quick zoom out at 2 seconds",
+        "shot_type": "grounded medium close-up",
+        "camera_movement": "steady 35mm handheld with subtle natural micro-movement",
         "lighting": "harsh unflattering {{LIGHTING_TYPE}}",
         "lens": "35mm handheld documentary"
       },
       "subject": "A relatable {{TARGET_AUDIENCE_DEMOGRAPHIC}} aged {{AGE_RANGE}} wearing {{ATTIRE_DESCRIPTION}}, visibly frustrated",
-      "action": "sighing deeply, rubbing temples, staring at screen while attempting to {{PAINFUL_TASK}} and checking watch repeatedly",
+      "action": "pausing briefly while attempting to {{PAINFUL_TASK}}, then exhaling slowly",
       "context": "A realistic cluttered {{LOCATION}} ({{SETTING_TYPE}}) during {{TIME_INDICATOR}} featuring {{ELEMENT_1}}, {{ELEMENT_2}}, and {{ELEMENT_3}}",
       "style_ambiance": "stressed, time-crunched, slightly desaturated documentary realism",
       "audio_intent": "sfx",
-      "audio_cues": "muted clock tick heavy sigh",
+      "audio_cues": "steady running water, soft room ambience, one heavy exhale",
       "vo_line": "",
       "overlays": [
         {
