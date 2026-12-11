@@ -37,7 +37,7 @@
       "context": "A realistic cluttered {{LOCATION}} ({{SETTING_TYPE}}) during {{TIME_INDICATOR}} featuring {{ELEMENT_1}}, {{ELEMENT_2}}, and {{ELEMENT_3}}",
       "style_ambiance": "stressed, time-crunched, slightly desaturated documentary realism",
       "audio_intent": "sfx",
-      "audio_cues": "muted clock tick, keyboard clatter, heavy sigh",
+      "audio_cues": "muted clock tick heavy sigh",
       "vo_line": "",
       "overlays": [
         {

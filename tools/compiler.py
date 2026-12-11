@@ -183,6 +183,37 @@ def main(argv: list[str] | None = None) -> int:
 
     parser.print_help()
     return 1
+# --- v0.1.1 prompt_hygiene wrapper ---
+def _sanitize_compiled_plan_v011(plan: dict) -> dict:
+    from tools.prompt_hygiene import clean_video_prompt
+    clips = plan.get("clips")
+    if isinstance(clips, list):
+        for clip in clips:
+            if not isinstance(clip, dict):
+                continue
+            for key in ("prompt", "compiled_prompt", "prompt_text", "final_prompt", "positive_prompt"):
+                val = clip.get(key)
+                if isinstance(val, str) and val.strip():
+                    clip[key] = clean_video_prompt(val)
+            for nested_key in ("provider_payload", "payload", "input", "request"):
+                nested = clip.get(nested_key)
+                if isinstance(nested, dict):
+                    if isinstance(nested.get("prompt"), str) and nested["prompt"].strip():
+                        nested["prompt"] = clean_video_prompt(nested["prompt"])
+                    inner = nested.get("input")
+                    if isinstance(inner, dict) and isinstance(inner.get("prompt"), str) and inner["prompt"].strip():
+                        inner["prompt"] = clean_video_prompt(inner["prompt"])
+    return plan
+
+
+_orig_compile_video_plan_v011 = compile_video_plan
+
+
+def compile_video_plan(*args, **kwargs):  # type: ignore[no-redef]
+    plan = _orig_compile_video_plan_v011(*args, **kwargs)
+    if isinstance(plan, dict):
+        return _sanitize_compiled_plan_v011(plan)
+    return plan
 
 
 if __name__ == "__main__":
