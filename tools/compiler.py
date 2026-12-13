@@ -57,25 +57,40 @@ def compile_video_plan(
     variables: dict[str, Any] | None = None,
     compliance_profile: str | dict[str, Any] | None = None,
     strict_durations: bool = False,
+    *,
+    prompt_format: str = "structured",
+    allow_file_paths: bool = False,
 ) -> dict[str, Any]:
-    """End-to-end compile: resolve -> compliance audit -> provider plan -> five-part prompt render."""
+    """End-to-end compile: resolve -> compliance audit -> provider plan -> prompt render."""
     brief = resolve_brief(brand, template_or_brief, variables)
-    provider = provider_id_or_dict if isinstance(provider_id_or_dict, dict) else load_provider(provider_id_or_dict)
+    provider = (
+        provider_id_or_dict
+        if isinstance(provider_id_or_dict, dict)
+        else load_provider(provider_id_or_dict, allow_file_path=allow_file_paths)
+    )
 
     profile_name: str | None = None
+    compliance_passed = False
     if compliance_profile is not None:
         prof_obj = (
             compliance_profile
             if isinstance(compliance_profile, dict)
-            else load_compliance_profile(compliance_profile)
+            else load_compliance_profile(compliance_profile, allow_file_path=allow_file_paths)
         )
         profile_name = str(prof_obj["profile_id"])
         audit_brief_compliance(brief, prof_obj, raise_on_violation=True)
+        compliance_passed = True
 
     planned = plan_shots(brief, brand, provider, strict_durations=strict_durations)
     rendered_clips: list[dict[str, Any]] = []
     for pclip in planned["clips"]:
-        rendered = render_clip_for_provider(pclip, planned["export_specs"], brand, provider)
+        rendered = render_clip_for_provider(
+            pclip,
+            planned["export_specs"],
+            brand,
+            provider,
+            prompt_format=prompt_format,
+        )
         clip_out = {
             "clip_id": pclip["clip_id"],
             "clip_index": pclip["clip_index"],
@@ -107,7 +122,7 @@ def compile_video_plan(
         "template_id": brief["template_id"],
         "prompt_type": brief["prompt_type"],
         "compliance_profile": profile_name,
-        "compliance_passed": True,
+        "compliance_passed": compliance_passed,
         "export_specs": planned["export_specs"],
         "total_duration_s": planned["total_duration_s"],
         "clip_count": len(rendered_clips),
@@ -134,6 +149,7 @@ def main(argv: list[str] | None = None) -> int:
     p_comp.add_argument("--vars", required=False, type=Path)
     p_comp.add_argument("--profile", required=False, help="Compliance profile ID or path (e.g. tiktok_shop)")
     p_comp.add_argument("--strict-durations", action="store_true")
+    p_comp.add_argument("--prompt-format", choices=("structured", "prose"), default="structured")
     p_comp.add_argument("--out", required=False, type=Path)
 
     p_aud = sub.add_parser("audit", help="Audit a resolved canonical brief against a compliance profile")
@@ -156,6 +172,8 @@ def main(argv: list[str] | None = None) -> int:
                 variables=vmap,
                 compliance_profile=args.profile,
                 strict_durations=args.strict_durations,
+                prompt_format=args.prompt_format,
+                allow_file_paths=True,
             )
             out_text = dumps_rfc8259(plan)
             if args.out:
@@ -167,7 +185,7 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.cmd == "audit":
             brief = load_json_file(args.brief)
-            prof = load_compliance_profile(args.profile)
+            prof = load_compliance_profile(args.profile, allow_file_path=True)
             report = audit_brief_compliance(brief, prof, raise_on_violation=True)
             sys.stdout.write(dumps_rfc8259(report))
             return 0
@@ -183,37 +201,6 @@ def main(argv: list[str] | None = None) -> int:
 
     parser.print_help()
     return 1
-# --- v0.2.0 prompt_hygiene wrapper ---
-def _sanitize_compiled_plan_v020(plan: dict) -> dict:
-    from tools.prompt_hygiene import clean_video_prompt
-    clips = plan.get("clips")
-    if isinstance(clips, list):
-        for clip in clips:
-            if not isinstance(clip, dict):
-                continue
-            for key in ("prompt", "compiled_prompt", "prompt_text", "final_prompt", "positive_prompt"):
-                val = clip.get(key)
-                if isinstance(val, str) and val.strip():
-                    clip[key] = clean_video_prompt(val)
-            for nested_key in ("provider_payload", "payload", "input", "request"):
-                nested = clip.get(nested_key)
-                if isinstance(nested, dict):
-                    if isinstance(nested.get("prompt"), str) and nested["prompt"].strip():
-                        nested["prompt"] = clean_video_prompt(nested["prompt"])
-                    inner = nested.get("input")
-                    if isinstance(inner, dict) and isinstance(inner.get("prompt"), str) and inner["prompt"].strip():
-                        inner["prompt"] = clean_video_prompt(inner["prompt"])
-    return plan
-
-
-_orig_compile_video_plan_v020 = compile_video_plan
-
-
-def compile_video_plan(*args, **kwargs):  # type: ignore[no-redef]
-    plan = _orig_compile_video_plan_v020(*args, **kwargs)
-    if isinstance(plan, dict):
-        return _sanitize_compiled_plan_v020(plan)
-    return plan
 
 
 if __name__ == "__main__":

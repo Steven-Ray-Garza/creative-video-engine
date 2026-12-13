@@ -123,6 +123,31 @@ def sanitize_hex_colors(text: str) -> str:
     return out
 
 
+_WETNESS_TOKENS_RE = re.compile(
+    r"\b(wet|damp|soaked|drenched|splashing|running\s+water|running\s+faucet|steam|dripping)\b",
+    re.IGNORECASE,
+)
+
+
+def rebalance_wetness_stacking(prompt: str) -> str:
+    """Prevent 'pool-drenched actor' artifacts when 3+ wetness tokens stack in one shot."""
+    if len(_WETNESS_TOKENS_RE.findall(prompt)) < 3:
+        return prompt
+    out = prompt
+    out = re.sub(r"\bdamp\s+athletic\s+tee\b", "dark charcoal athletic tee", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bdamp\s+dark\s+navy\s+athletic\s+shirt\b", "dark navy athletic shirt", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bwet\s+matte\s+ceramic\s+tile\s+wall\b", "matte ceramic tile wall", out, flags=re.IGNORECASE)
+    out = re.sub(r"\balong\s+the\s+wet\s+counter\b", "along the sink counter", out, flags=re.IGNORECASE)
+    out = re.sub(r"\bover\s+a\s+wet\s+tiled\s+sink\b", "over a tiled sink", out, flags=re.IGNORECASE)
+    out = re.sub(
+        r"\battempting\s+to\s+wash\s+off\s+post-workout\s+grime\b",
+        "reaching for a towel with light post-workout sheen on his brow",
+        out,
+        flags=re.IGNORECASE,
+    )
+    return out
+
+
 def clean_video_prompt(prompt: str, *, strip_negative_list: bool = True) -> str:
     """Convert raw template-compiled prompts into clean, natural Veo 3 / Kling 3 prose."""
     if not prompt or not prompt.strip():
@@ -142,6 +167,7 @@ def clean_video_prompt(prompt: str, *, strip_negative_list: bool = True) -> str:
 
     out = re.sub(r"\.{2,}", ".", out)
     out = re.sub(r"\s+([.,;:])", r"\1", out)
+    out = rebalance_wetness_stacking(out)
     out = re.sub(r"[ \t]{2,}", " ", out)
     out = re.sub(r"\n{3,}", "\n\n", out)
     return out.strip()

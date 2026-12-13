@@ -1,11 +1,16 @@
-"""Provider-native prompt renderer using Google's documented five-part prompt structure.
+"""Provider-native prompt renderer supporting structured five-part and clean prose modes.
 
-Order: [Cinematography] + [Subject] + [Action] + [Context] + [Style & Ambiance] (+ [Audio] + positive exclusion phrasing).
+Structured order: [Cinematography] + [Subject] + [Action] + [Context] + [Style & Ambiance] (+ [Audio] + positive exclusion phrasing).
+Prose mode: natural color names, zero bracket tags, and no positive-prompt negative lists.
 """
 
 from __future__ import annotations
 
 from typing import Any
+
+from tools.prompt_hygiene import clean_video_prompt
+
+VALID_PROMPT_FORMATS = ("structured", "prose")
 
 
 def _format_cinematography(shot: dict[str, Any], brand: dict[str, Any]) -> str:
@@ -43,8 +48,12 @@ def render_clip_for_provider(
     export_specs: dict[str, Any],
     brand: dict[str, Any],
     provider: dict[str, Any],
+    *,
+    prompt_format: str = "structured",
 ) -> dict[str, Any]:
-    """Render a single planned clip into provider-native five-part text prompt + API parameters."""
+    """Render a single planned clip into a provider-native text prompt + API parameters."""
+    if prompt_format not in VALID_PROMPT_FORMATS:
+        raise ValueError(f"Unsupported prompt_format {prompt_format!r}. Choose: {', '.join(VALID_PROMPT_FORMATS)}.")
     shot = planned_clip["source_shot"]
     forbidden = [str(x).strip() for x in brand["brand_identity"].get("forbidden_elements", []) if str(x).strip()]
     supports_neg = provider.get("supports_negative_prompt")
@@ -98,7 +107,8 @@ def render_clip_for_provider(
     if exclusion_guidance:
         prompt_segments.append(f"[Visual Discipline] {exclusion_guidance}")
 
-    rendered_text = " ".join(prompt_segments)
+    structured_text = " ".join(prompt_segments)
+    rendered_text = clean_video_prompt(structured_text) if prompt_format == "prose" else structured_text
 
     api_params: dict[str, Any] = {
         "model": provider["provider_id"],

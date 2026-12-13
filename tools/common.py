@@ -16,6 +16,7 @@ SCHEMAS_DIR = REPO_ROOT / "schemas"
 
 VAR_PATTERN = re.compile(r"\{\{([^{}]+)\}\}")
 HEX_COLOR_PATTERN = re.compile(r"^#[0-9A-Fa-f]{6}$")
+SAFE_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]+$")
 
 
 class EngineError(Exception):
@@ -71,6 +72,31 @@ def loads_rfc8259(raw: str) -> Any:
 
 def load_json_file(path: Path) -> Any:
     return loads_rfc8259(path.read_text(encoding="utf-8"))
+
+
+def resolve_confined_json_path(
+    base_dir: Path,
+    item_id: str,
+    label: str,
+    *,
+    suffix: str = ".json",
+) -> Path:
+    """Validate an allowlisted ID and resolve strictly inside base_dir (blocks path traversal)."""
+    if not isinstance(item_id, str) or not item_id.strip():
+        raise ProviderConstraintError(f"Invalid {label}: expected a non-empty identifier.")
+    raw = item_id.strip()
+    if "/" in raw or "\\" in raw or ".." in raw or "\x00" in raw:
+        raise ProviderConstraintError(f"Blocked invalid {label} containing path traversal characters: {item_id!r}")
+    stem = raw.removesuffix(suffix)
+    if not stem or not SAFE_ID_PATTERN.match(stem):
+        raise ProviderConstraintError(
+            f"Invalid {label} {item_id!r}: allowed characters are [A-Za-z0-9._-]."
+        )
+    base_resolved = base_dir.resolve()
+    candidate = (base_resolved / f"{stem}{suffix}").resolve()
+    if not candidate.is_relative_to(base_resolved):
+        raise ProviderConstraintError(f"Blocked path traversal for {label}: {item_id!r}")
+    return candidate
 
 
 def find_unresolved_variables(obj: Any, prefix: str = "$") -> list[tuple[str, str]]:
@@ -150,25 +176,71 @@ def resolve_variables(obj: Any, lookup: dict[str, Any]) -> Any:
     return obj
 
 
-def load_provider(provider_id_or_path: str | Path) -> dict[str, Any]:
-    p = Path(provider_id_or_path)
-    if p.is_file():
-        return load_json_file(p)
-    stem = str(provider_id_or_path).removesuffix(".json")
-    candidate = PROVIDERS_DIR / f"{stem}.json"
+def load_template_by_id(template_id: str) -> dict[str, Any]:
+    """Load a canonical template strictly by allowlisted ID inside TEMPLATES_DIR."""
+    candidate = resolve_confined_json_path(TEMPLATES_DIR, template_id, "template_id")
+    if not candidate.is_file():
+        avail = [x.stem for x in sorted(TEMPLATES_DIR.glob("*.json"))]
+        raise ProviderConstraintError(f"Unknown template_id {template_id!r}. Available: {avail}")
+    data = load_json_file(candidate)
+    if not isinstance(data, dict) or not isinstance(data.get("template_id"), str):
+        raise ProviderConstraintError(f"Invalid template artifact at {candidate.name}.")
+    return data
+
+
+def resolve_schema_path(schema_name: str) -> Path:
+    """Resolve a schema filename strictly inside SCHEMAS_DIR."""
+    if not isinstance(schema_name, str) or not schema_name.strip():
+        raise ProviderConstraintError("Invalid schema_name: expected a non-empty identifier.")
+    raw = schema_name.strip()
+    if raw.endswith(".schema.json"):
+        base_id, suffix = raw[: -len(".schema.json")], ".schema.json"
+    elif raw.endswith(".json"):
+        base_id, suffix = raw[: -len(".json")], ".json"
+    else:
+        base_id, suffix = raw, ".schema.json"
+    return resolve_confined_json_path(SCHEMAS_DIR, base_id, "schema_name", suffix=suffix)
+
+
+def load_provider(
+    provider_id_or_path: str | Path,
+    *,
+    allow_file_path: bool = False,
+) -> dict[str, Any]:
+    if allow_file_path:
+        p = Path(provider_id_or_path)
+        if p.is_file():
+            data = load_json_file(p)
+            if not isinstance(data, dict) or not isinstance(data.get("provider_id"), str):
+                raise ProviderConstraintError(f"File {p} is not a valid provider specification.")
+            return data
+    candidate = resolve_confined_json_path(PROVIDERS_DIR, str(provider_id_or_path), "provider_id")
     if not candidate.is_file():
         avail = [x.stem for x in sorted(PROVIDERS_DIR.glob("*.json"))]
         raise ProviderConstraintError(f"Unknown provider {provider_id_or_path!r}. Available: {avail}")
-    return load_json_file(candidate)
+    data = load_json_file(candidate)
+    if not isinstance(data, dict) or not isinstance(data.get("provider_id"), str):
+        raise ProviderConstraintError(f"Provider file {candidate.name} is missing 'provider_id'.")
+    return data
 
 
-def load_compliance_profile(profile_id_or_path: str | Path) -> dict[str, Any]:
-    p = Path(profile_id_or_path)
-    if p.is_file():
-        return load_json_file(p)
-    stem = str(profile_id_or_path).removesuffix(".json")
-    candidate = PROFILES_DIR / f"{stem}.json"
+def load_compliance_profile(
+    profile_id_or_path: str | Path,
+    *,
+    allow_file_path: bool = False,
+) -> dict[str, Any]:
+    if allow_file_path:
+        p = Path(profile_id_or_path)
+        if p.is_file():
+            data = load_json_file(p)
+            if not isinstance(data, dict) or not isinstance(data.get("profile_id"), str) or not data["profile_id"].strip():
+                raise ProviderConstraintError(f"File {p} is not a valid compliance profile (missing 'profile_id').")
+            return data
+    candidate = resolve_confined_json_path(PROFILES_DIR, str(profile_id_or_path), "compliance_profile")
     if not candidate.is_file():
         avail = [x.stem for x in sorted(PROFILES_DIR.glob("*.json"))]
         raise ProviderConstraintError(f"Unknown compliance profile {profile_id_or_path!r}. Available: {avail}")
-    return load_json_file(candidate)
+    data = load_json_file(candidate)
+    if not isinstance(data, dict) or not isinstance(data.get("profile_id"), str) or not data["profile_id"].strip():
+        raise ProviderConstraintError(f"Compliance profile {candidate.name} is missing 'profile_id'.")
+    return data

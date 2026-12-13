@@ -28,7 +28,9 @@ from tools.common import (
     find_unresolved_variables,
     load_compliance_profile,
     load_json_file,
+    load_template_by_id,
     loads_rfc8259,
+    resolve_schema_path,
     validate_brand_config,
 )
 from tools.compliance import audit_brief_compliance
@@ -45,30 +47,13 @@ except ImportError:
 
 
 def _coerce_json_dict(value: dict[str, Any] | str, label: str) -> dict[str, Any]:
-    """Safely parse a JSON dict from a dict, inline JSON string (any size), or short file path."""
+    """Parse a JSON dict from an object or inline JSON string (never reads arbitrary filesystem paths)."""
     if isinstance(value, dict):
         return value
     if not isinstance(value, str):
         raise ProviderConstraintError(f"{label} must be a JSON object or JSON string.")
 
-    stripped = value.strip()
-    loaded: Any = None
-    if (
-        len(stripped) < 260
-        and "\n" not in stripped
-        and "\r" not in stripped
-        and not stripped.startswith(("{", "["))
-    ):
-        try:
-            candidate = Path(stripped)
-            if candidate.is_file():
-                loaded = load_json_file(candidate)
-        except OSError:
-            loaded = None
-
-    if loaded is None:
-        loaded = loads_rfc8259(value)
-
+    loaded = loads_rfc8259(value)
     if not isinstance(loaded, dict):
         raise ProviderConstraintError(f"{label} must decode to a JSON object.")
     return loaded
@@ -78,24 +63,18 @@ def _resolve_template(ref: dict[str, Any] | str) -> dict[str, Any]:
     if isinstance(ref, dict):
         return ref
     if not isinstance(ref, str):
-        raise ProviderConstraintError("template_name_or_json must be a template ID, file path, or JSON string.")
+        raise ProviderConstraintError("template_name_or_json must be a template ID or JSON string.")
 
     stripped = ref.strip()
     if stripped.startswith("{"):
         return _coerce_json_dict(stripped, "template")
 
-    if len(stripped) < 260 and "\n" not in stripped and "\r" not in stripped:
-        try:
-            direct = Path(stripped)
-            if direct.is_file():
-                return load_json_file(direct)
-        except OSError:
-            pass
+    try:
+        return load_template_by_id(stripped)
+    except ProviderConstraintError:
+        pass
 
     stem = stripped.removesuffix(".json")
-    candidate = TEMPLATES_DIR / f"{stem}.json"
-    if candidate.is_file():
-        return load_json_file(candidate)
 
     for tf in sorted(TEMPLATES_DIR.glob("*.json")):
         data = load_json_file(tf)
@@ -124,6 +103,7 @@ def compile_video_plan_impl(
         variables=vmap,
         compliance_profile=compliance_profile or None,
         strict_durations=strict_durations,
+        allow_file_paths=False,
     )
     return dumps_rfc8259(plan)
 
@@ -154,11 +134,14 @@ def validate_video_json_impl(
         elif "shots" in obj and "export_specs" in obj:
             schema_file = SCHEMAS_DIR / "canonical_brief.schema.json"
     else:
-        fname = schema_name if schema_name.endswith(".json") else f"{schema_name}.schema.json"
-        cand = SCHEMAS_DIR / fname
-        if cand.is_file():
+        try:
+            cand = resolve_schema_path(schema_name)
+        except EngineError as exc:
+            errors.append(str(exc))
+            cand = None
+        if cand is not None and cand.is_file():
             schema_file = cand
-        else:
+        elif cand is not None:
             errors.append(f"Schema {schema_name!r} not found.")
 
     if schema_file is not None and schema_file.is_file():
@@ -190,7 +173,7 @@ def audit_compliance_impl(
     profile_id: str = "tiktok_shop",
 ) -> str:
     brief_obj = _coerce_json_dict(brief, "brief")
-    prof_obj = load_compliance_profile(profile_id)
+    prof_obj = load_compliance_profile(profile_id, allow_file_path=False)
     report = audit_brief_compliance(brief_obj, prof_obj, raise_on_violation=False)
     return dumps_rfc8259(report)
 
